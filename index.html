@@ -212,7 +212,112 @@ body[data-screen=reflect] .changes{grid-template-columns:repeat(2,minmax(0,1fr))
 .change-card{display:grid;gap:6px;min-width:0}.change-card b{font-size:15px;line-height:1.5}.choice-values{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12px;font-weight:700}.choice-values .value{padding:4px 6px;background:#f0e7dc;border-radius:4px;overflow-wrap:anywhere}.choice-values .value:last-child{background:#e0ebdd;color:#344b3a}.choice-color{width:15px;height:15px;border:1px solid #9a8976;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:4px}.choice-caption{display:flex;justify-content:space-between;font-size:10px;color:#74675b}.choice-mark{color:#a53e2a;font-size:12px}.choice-summary{padding:12px 15px;border-left:4px solid #a53e2a;background:#f0e2d2;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:14px}.choice-reasons .chip{min-height:43px;padding:8px 12px;font-size:13px}
 @media(max-width:800px){.result-origin{grid-template-columns:94px minmax(0,1fr);padding:10px;gap:10px}.result-origin h3{font-size:14px}.result-origin p,.result-why{font-size:12px}.result-grid{grid-template-columns:1fr;gap:16px}.result-craft{padding:12px}.result-text p{font-size:14px}.result-more .rel-card{min-height:72px}body[data-screen=reflect] .reflection-layout,body[data-screen=reflect] .changes{grid-template-columns:1fr}body[data-screen=reflect] .reflect-work{position:static;display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center}body[data-screen=reflect] .reflect-work img{grid-row:1/span 2}body[data-screen=reflect] .reflect-work h2{font-size:17px;margin:0}}
 
-</style></head><body><header><button class="brand" data-go="home">KOGEI<span>/</span>PLAY<small>STUDIO 08.3 · RESEARCH PROTOTYPE</small></button><nav><button data-go="studio">つくる</button><button data-go="archive">工夫をさがす</button><button data-go="library">ライブラリ</button><button data-go="rules" aria-label="ルール設定">設定</button><button id="help" aria-label="あそび方">?</button></nav></header><main id="app"></main><dialog id="modal"><div id="modalBody"></div><button id="closeModal" class="secondary">閉じる</button></dialog><div id="toast" role="status" aria-live="polite"></div><footer>京都の工芸リサーチを起点とした研究用試作 · 図解と造形は模式表現です。実際の技法・材料の物理的再現ではありません。</footer><script>
+
+/* 08.3 — player-facing interface */
+body{font-size:16px;line-height:1.6}
+main{max-width:1320px;padding-top:22px}h1{font-size:clamp(29px,3.6vw,44px);line-height:1.25}
+header{min-height:56px;padding:12px max(18px,4vw)}
+.brand{display:flex;align-items:center;gap:7px;font-size:14px;letter-spacing:0;padding:9px 12px;border:1px solid var(--line);border-radius:7px;color:inherit}
+.brand .ico{width:20px;height:20px;margin:0}
+body[data-screen=studio] .brand,body[data-screen=archive] .brand,body[data-screen=detail] .brand,body[data-screen=compare] .brand{border-color:#ffffff66}
+header nav button{font-size:14px;min-height:42px}
+body[data-screen=home] main{max-width:1150px}
+.home083{padding:clamp(22px,5vw,55px) 0 22px}
+.home083 h1{font-size:clamp(38px,6vw,74px);letter-spacing:-.055em;line-height:1.12;margin:0 0 16px}
+.home083 p{font-size:clamp(15px,1.6vw,19px);margin:0;color:#6a5342}
+.home-grid083{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:14px 0 22px}
+.home-btn083{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;text-align:left;min-height:164px;padding:24px;border-radius:12px;border:2px solid transparent;position:relative}
+.home-btn083 strong{font-size:clamp(24px,3vw,35px);line-height:1.25}
+.home-btn083 small{font-size:14px;color:inherit;grid-column:1;font-weight:500}
+.home-btn083 .ico{grid-column:2;grid-row:1/3;width:34px;height:34px;margin:0}
+.home-btn083.make{background:#a53e2a;color:white;border-color:#7d2d1e;box-shadow:0 5px 0 #7d2d1e}
+.home-btn083.learn{background:#416b50;color:white;border-color:#2e4e39;box-shadow:0 5px 0 #2e4e39}
+.home-btn083:hover{filter:brightness(.95);transform:translateY(-1px)}
+.home-tools083{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.home-tools083 button{min-height:46px;background:#fffcf7;border:1px solid #bda994;border-radius:7px;font-size:14px}
+.home-tools083 button:hover{background:#e7d8c7}
+.home-tools083 #continue{background:#315f70!important;color:#fff!important;border-color:#234653!important}
+.home-note083{margin-top:24px;color:var(--muted);font-size:12px}
+.home-note083 summary{font-weight:400}
+.mode-label{letter-spacing:0;font-size:13px}
+body[data-screen=studio] #preview{height:clamp(350px,52vh,680px)}
+body[data-screen=studio] .tooltabs button{font-size:12px;min-height:64px}
+body[data-screen=studio] .tooltabs .ico{width:27px;height:27px}
+body[data-screen=studio] .material-samples083{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body[data-screen=studio] .material-samples083 button{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;padding:5px;min-width:0;line-height:1.2;font-size:12px;border:1px solid #a8bdc1;background:white;border-radius:7px}
+body[data-screen=studio] .material-samples083 button.active{outline:2px solid #315f70;background:#315f70;color:white}
+.material-thumb083{width:100%;height:49px;display:block;object-fit:cover;border-radius:4px}
+body[data-screen=reflect] .reflection-layout{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:24px}
+body[data-screen=reflect] .reflect-work{background:#fffcf7;border:1px solid var(--line);border-radius:12px;padding:16px}
+.change-card{display:block;width:100%;padding:12px!important;border:1px solid #bda994}
+.change-card.chosen{border:2px solid #a53e2a}
+.change-observe083{display:flex;gap:7px;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;margin-bottom:10px}
+.change-observe083 .ico{width:22px;height:22px;color:#a53e2a}
+.change-values083{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:8px 0 3px;font-size:12px;color:#6b4935}
+.val083{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:4px;background:#eee2d3}
+.swatch083{width:18px;height:18px;border:1px solid #927d67;border-radius:4px}
+.pick083{font-size:13px;color:var(--muted)}.chosen .pick083{color:#a53e2a;font-weight:800}
+.before-after figure{margin:0;min-width:0}.before-after figcaption{font-size:11px;color:#74675b;text-align:center;margin-top:3px}
+body[data-screen=reflect] .chip{font-size:14px;min-height:44px;padding:8px 12px}
+body[data-screen=compare] .compare-focus{grid-template-columns:minmax(230px,.68fr) minmax(0,1.75fr);gap:20px;align-items:start}
+body[data-screen=compare] .compare-focus .bridge{display:none}
+body[data-screen=compare] .compare-focus section:first-child{padding:16px;align-self:start;background:#e5eef0;border:1px solid #abc2cb}
+body[data-screen=compare] .compare-focus section:first-child img{aspect-ratio:1.5;object-fit:contain}
+body[data-screen=compare] .compare-focus section:nth-child(3){padding:18px;border:1px solid #7e9d7c;box-shadow:0 3px 0 #9fb69a}
+body[data-screen=compare] .compare-focus .eyebrow{font-size:13px;letter-spacing:0;font-weight:800;margin-bottom:10px}
+.craft-demo083{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(200px,1fr);gap:16px;align-items:center}
+.craft-demo083 .interaction-panel{padding:12px;background:#e0eadc;border:0;margin:0;border-radius:8px}
+.craft-demo083 .interaction-panel h2{font-size:16px;margin-bottom:8px}
+.craft-demo083 .interaction-panel p{font-size:14px;margin-bottom:6px}
+.craft-demo083 .interaction-panel small{display:block;font-size:11px;line-height:1.4;margin-top:6px}
+body[data-screen=compare] #demoControls08 .control,body[data-screen=detail] #demoControls08 .control{margin:9px 0}
+body[data-screen=compare] #demoControls08 .control label,body[data-screen=detail] #demoControls08 .control label{font-size:14px;font-weight:800}
+body[data-screen=compare] #demoControls08 input[type=range],body[data-screen=detail] #demoControls08 input[type=range]{min-height:30px;accent-color:#416b50}
+body[data-screen=compare] #demoControls08 button,body[data-screen=detail] #demoControls08 button{min-height:42px}
+.craft-demo083 canvas{width:100%;height:auto;display:block;border-radius:7px;background:#ede5d8}
+.craft-key083{font-size:18px;font-weight:800;line-height:1.45;margin:14px 0 6px;color:#263f32}
+.craft-source083{margin-top:14px;padding:14px;border:1px solid #afc3ae;border-radius:8px;background:#f7faf3}
+.craft-source083 h2{font-size:19px;margin:0 0 7px}
+.craft-source083 p{font-size:14px;line-height:1.65;margin-bottom:9px}
+.craft-source083 details{font-size:13px;margin:9px 0}
+.source-link083{display:inline-flex;align-items:center;gap:6px;color:#2e563d;border:1px solid #a2b89d;background:#fff;border-radius:6px;padding:9px 11px;text-decoration:none;font-weight:700;font-size:13px}
+.source-link083:hover{text-decoration:underline}
+body[data-screen=compare] .compare-bottom{display:none}
+body[data-screen=compare] .reason-line{font-size:13px;padding:9px 10px;background:#e1eadd;border-radius:6px;margin:0 0 12px}
+body[data-screen=compare] .reaction-row{padding:10px 0;margin-top:10px;border:0}
+body[data-screen=compare] .reaction-row button{min-height:44px;font-size:13px}
+body[data-screen=compare] .related,body[data-screen=detail] .related{gap:12px;margin:24px 0}
+body[data-screen=compare] .related h2,body[data-screen=detail] .related h2{font-size:21px;margin:0 0 2px}
+body[data-screen=compare] .rel-card,body[data-screen=detail] .rel-card{grid-template-columns:100px minmax(0,1fr) 18px;gap:10px;padding:10px;min-height:100px}
+body[data-screen=compare] .rel-card small,body[data-screen=detail] .rel-card small{font-size:12px}
+body[data-screen=compare] .rel-card b,body[data-screen=detail] .rel-card b{font-size:15px}
+body[data-screen=compare] .rel-card span,body[data-screen=detail] .rel-card span{display:none}
+body[data-screen=detail] .archive-spread{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px}
+body[data-screen=detail] #demoControls08{padding:16px}
+body[data-screen=complete] .finish-art img{max-height:44vh;object-fit:contain}
+body[data-screen=ready] .stage-ready h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.02em}
+@media(max-width:950px){.craft-demo083{grid-template-columns:1fr}}
+@media(max-width:800px){
+ .home-grid083{grid-template-columns:1fr;gap:12px}.home-btn083{min-height:116px;padding:18px}.home083{padding:24px 0 14px}
+ body[data-screen=studio] #preview{height:clamp(225px,36vh,340px)}
+ body[data-screen=studio] .tooltabs button{font-size:11px;min-height:57px}
+ body[data-screen=reflect] .reflection-layout{grid-template-columns:1fr;gap:16px}
+ body[data-screen=reflect] .reflect-work{position:static;display:grid;grid-template-columns:110px 1fr;gap:6px 12px;align-items:center;padding:10px}
+ body[data-screen=reflect] .reflect-work img{grid-row:1/3}body[data-screen=reflect] .reflect-work h2{font-size:16px;margin:0}
+ body[data-screen=compare] .compare-focus{grid-template-columns:1fr;gap:14px}
+ body[data-screen=compare] .compare-focus section:first-child{display:grid;grid-template-columns:110px 1fr;column-gap:10px;align-items:center;padding:10px}
+ body[data-screen=compare] .compare-focus section:first-child .eyebrow{grid-column:1/-1;margin-bottom:5px}
+ body[data-screen=compare] .compare-focus section:first-child img{grid-row:2/5}
+ body[data-screen=compare] .compare-focus section:first-child h3{margin:0;font-size:15px}
+ body[data-screen=compare] .compare-focus section:first-child p{margin:0;font-size:12px}
+ body[data-screen=compare] .compare-focus section:nth-child(3){grid-column:1;grid-row:auto;padding:12px}
+ .craft-demo083{grid-template-columns:1fr;gap:10px}
+ body[data-screen=compare] .related,body[data-screen=detail] .related{grid-template-columns:1fr}
+ body[data-screen=detail] .archive-spread{grid-template-columns:1fr;gap:16px}
+ body[data-screen=compare] .rel-card{min-height:88px}
+}
+
+</style></head><body><header><button class="brand" data-go="home">KOGEI<span>/</span>PLAY<small>STUDIO 08.3 · RESEARCH PROTOTYPE</small></button><nav><button data-go="studio">つくる</button><button data-go="archive">工夫をさがす</button><button data-go="library">ライブラリ</button><button data-go="rules" aria-label="ルール設定">設定</button><button id="help" aria-label="あそび方">?</button></nav></header><main id="app"></main><dialog id="modal"><div id="modalBody"></div><button id="closeModal" class="secondary">閉じる</button></dialog><div id="toast" role="status" aria-live="polite"></div><footer>研究用試作 · 図や素材は模式表現です。</footer><script>
 const groups=[['生活の道具','使うことを考える'],['構造のあるもの','組み立て方を考える'],['身につけるもの','個性や意味を考える'],['鑑賞するもの','感情や印象を考える'],['平面・表面表現','色・模様・構成を考える'],['空間に関わるもの','周囲との関係を考える']];
 const items=[];function add(g,id,name,base,prompt,flat=false){items.push({g,id,name,base,prompt,flat});}
 add(0,'bowl','茶碗','回転体','手に持つことと、盛り付けることでは、どんな形がふさわしい？');add(0,'plate','皿','回転体','主役を引き立てるために、どの要素を抑える？');add(0,'cup','コップ','回転体','口元や全体の比率によって、どんな印象が変わる？');add(0,'mug','マグカップ','回転体＋環','持つ部分と本体の関係をどう考える？');add(0,'chopsticks','箸','棒状','一対の道具に統一感を持たせるには？');add(0,'spoon','スプーン','曲面＋棒状','持つ部分とすくう部分の形をどうつなぐ？');add(0,'teapot','急須','回転体＋部材','機能の異なる部品を一つの形にまとめるには？');add(0,'pitcher','片口','回転体＋注ぎ口','使う動作を思い浮かべると形はどう変わる？');add(0,'tray','丸盆','板状','載せるものとの関係をどう考える？');add(0,'bento','弁当箱','箱型','中に入るものを想像すると、どんな比率になる？');
@@ -414,10 +519,10 @@ function ready08(){app.innerHTML=`<section class="stage-ready"><div class="eyebr
 const oldStudio=studio;studio=function(){oldStudio();if(!$('chooseObject'))return;$('catalogPanel').remove();$('chooseObject').innerHTML=ico('shape')+' つくるものを選ぶ　▾';$('detail').textContent=detail?'基本操作へ':'詳細調整へ';$('detail').className='detail-toggle '+(detail?'active':'');$('finish').innerHTML=ico('check')+' できた！';document.querySelectorAll('[data-tab]').forEach((b,i)=>b.innerHTML=ico(['shape','layers','paint','tool','sun'][i])+'<span>'+E(b.dataset.tab)+'</span>');$('chooseObject').onclick=()=>{openModal(`<div class="eyebrow">STUDIO / OBJECTS</div><h2>何をつくる？</h2><p>形や表現を選ぶ。変更前の編集内容は保持されます。</p><label class="field">つくるものを探す<input id="objectSearch" type="search" placeholder="茶碗・扇子・寄木…"></label><div id="objects" class="catalog thumbcatalog"></div>`);$('objectSearch').oninput=catalog;catalog()};const foot=document.createElement('div');foot.className='mobile-finish';foot.innerHTML='<button class="primary" id="mobileDone">'+ico('check')+' できた！</button>';$('mobileDone')?.remove();app.append(foot);$('mobileDone').onclick=finish;};
 const thumbCache=new Map();function thumb(id){if(!thumbCache.has(id))thumbCache.set(id,previewData(newWork(id),160,112));return thumbCache.get(id)}
 catalog=function(){let root=$('modal').open?$('modalBody'):app;let q=root.querySelector('#objectSearch').value.trim().toLowerCase(),el=root.querySelector('#objects');el.innerHTML=groups.map((g,i)=>{let list=items.filter(it=>it.g===i&&(!q||(it.name+it.base+g[0]).toLowerCase().includes(q)));return list.length?`<div class="category">${E(g[0])}</div>`+list.map(it=>`<button class="${session.active===it.id?'active':''}" data-object="${it.id}"><img loading="lazy" src="${thumb(it.id)}" alt=""><span>${E(it.name)}</span></button>`).join(''):''}).join('')||'<p>該当する対象がありません。</p>';el.querySelectorAll('[data-object]').forEach(b=>b.onclick=()=>{if($('modal').open)closeModal();choose(b.dataset.object)})};
-const oldControls=controls;controls=function(){oldControls();if($('paintMap')){let c=$('paintMap');c.insertAdjacentHTML('beforebegin','<div class="notice paint-guide">'+ico('paint')+' <b>この面に描くと、作品に反映されます</b><br>立体は表面を広げた地図です。回転は作品プレビューで行います。</div>');c.style.aspectRatio='2';const row=$('brushMode').parentNode;row.classList.add('brush-tools');$('brushMode').innerHTML=ico('paint')+' ペン';$('eraserMode').innerHTML='消す';}if(tab==='色・描画'){const box=document.createElement('div');box.className='row';box.innerHTML=`<label>基本色 <input type="color" id="customMain" value="${work().color}"></label><label>第二色 <input type="color" id="customAccent" value="${work().accent}"></label>`;$('controls').prepend(box);$('customMain').onchange=e=>change({color:e.target.value});$('customAccent').onchange=e=>change({accent:e.target.value})}};
+const oldControls=controls;controls=function(){oldControls();if($('paintMap')){let c=$('paintMap');c.insertAdjacentHTML('beforebegin','<div class="notice paint-guide">'+ico('paint')+' <b>この面に描くと、作品に反映されます</b><br>立体の表面を広げた図です。</div>');c.style.aspectRatio='2';const row=$('brushMode').parentNode;row.classList.add('brush-tools');$('brushMode').innerHTML=ico('paint')+' ペン';$('eraserMode').innerHTML='消す';}if(tab==='色・描画'){const box=document.createElement('div');box.className='row';box.innerHTML=`<label>基本色 <input type="color" id="customMain" value="${work().color}"></label><label>第二色 <input type="color" id="customAccent" value="${work().accent}"></label>`;$('controls').prepend(box);$('customMain').onchange=e=>change({color:e.target.value});$('customAccent').onchange=e=>change({accent:e.target.value})}};
 finish=function(){if(!session)return;session.ended=true;persist();go('complete')};
 function complete08(){app.innerHTML=`<section class="complete-stage">${steps(0)}<div class="eyebrow">YOUR ORIGINAL CREATION</div><h1>できた！</h1><div class="finish-art"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><img src="${previewData(work(),720,500)}" alt="あなたの完成作品"></div><h2>${E(session.topic)}</h2><p>あなたの選択から、次の発見へ。</p><button id="lookBack" class="primary">${ico('history')||''} 自分のつくり方を振り返る　→</button><button class="quiet" id="backEdit">もう少しつくる</button></section>`;$('lookBack').onclick=()=>go('reflect');$('backEdit').onclick=()=>go('studio')}
-reflect=function(){let s=session,logs=changes08();app.innerHTML=title('02 / LOOK BACK','あなたは、こうつくった。','作品が変わった場面から、自分が大切にしたことを見つけよう。各操作の直近の変化を表示します。')+steps(1)+`<div class="reflection-layout"><section class="reflect-work"><img src="${previewData(work(),640,440)}" alt="完成作品"><small>YOUR CREATION / ${E(itemOf(s.active).name)}</small><h2>${E(s.topic)}</h2></section><section><h2>印象に残った選択は？</h2><div class="changes">${logs.map((l,i)=>`<button data-log="${i}" class="change-card ${s.focusOp===l.type&&s.focusObject===l.after.id?'chosen':''}"><div class="before-after"><img src="${previewData(l.before,240,160)}" alt="変更前">${ico('arrow')}<img src="${previewData(l.after,240,160)}" alt="変更後"></div><div class="row spread"><b>${ico(opDefs.find(o=>o[0]===l.type)?.[1]||'shape')} ${E(methodWords[l.type])}</b><small>${E(itemOf(l.after.id).name)}</small></div></button>`).join('')||'<p>変更の記録はまだありません。お題や自分の気持ちから振り返ることができます。</p>'}<button id="skipChoice" class="quiet">特に選ばない</button></div><h2>何を大切にした？</h2><div class="row">${reasonTags(s.focusOp).map(p=>`<button data-priority="${E(p)}" class="chip ${s.priorities.includes(p)?'active':''}">${E(p)}</button>`).join('')}</div><label class="field">自分の言葉で（任意）<textarea id="reason" maxlength="400" placeholder="なぜそのようにした？">${E(s.reason)}</textarea></label><div class="row">${button('工芸の考え方に出会う →','reflectNext','primary')}${button('完成画面へ','reflectBack')}</div></section></div>`;document.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>{let l=logs[+b.dataset.log];s.focusOp=l.type;s.focusObject=l.after.id;s.priorities=[];persist();reflect()});$('skipChoice').onclick=()=>{s.focusOp='';s.focusObject='';persist();reflect()};document.querySelectorAll('[data-priority]').forEach(b=>b.onclick=()=>{let p=b.dataset.priority;s.priorities=s.priorities.includes(p)?s.priorities.filter(x=>x!==p):[...s.priorities,p];b.classList.toggle('active');persist()});$('reason').oninput=e=>{s.reason=e.target.value;persist()};$('reflectNext').onclick=()=>{selectedCompare=null;trail08=[];go('compare')};$('reflectBack').onclick=()=>go('complete')};
+reflect=function(){let s=session,logs=changes08();app.innerHTML=title('02 / LOOK BACK','あなたは、こうつくった。','変わったところを見てみよう。')+steps(1)+`<div class="reflection-layout"><section class="reflect-work"><img src="${previewData(work(),640,440)}" alt="完成作品"><small>YOUR CREATION / ${E(itemOf(s.active).name)}</small><h2>${E(s.topic)}</h2></section><section><h2>印象に残った選択は？</h2><div class="changes">${logs.map((l,i)=>`<button data-log="${i}" class="change-card ${s.focusOp===l.type&&s.focusObject===l.after.id?'chosen':''}"><div class="before-after"><img src="${previewData(l.before,240,160)}" alt="変更前">${ico('arrow')}<img src="${previewData(l.after,240,160)}" alt="変更後"></div><div class="row spread"><b>${ico(opDefs.find(o=>o[0]===l.type)?.[1]||'shape')} ${E(methodWords[l.type])}</b><small>${E(itemOf(l.after.id).name)}</small></div></button>`).join('')||'<p>変更の記録はまだありません。お題や自分の気持ちから振り返ることができます。</p>'}<button id="skipChoice" class="quiet">特に選ばない</button></div><h2>何を大切にした？</h2><div class="row">${reasonTags(s.focusOp).map(p=>`<button data-priority="${E(p)}" class="chip ${s.priorities.includes(p)?'active':''}">${E(p)}</button>`).join('')}</div><label class="field">自分の言葉で（任意）<textarea id="reason" maxlength="400" placeholder="なぜそのようにした？">${E(s.reason)}</textarea></label><div class="row">${button('工芸の考え方に出会う →','reflectNext','primary')}${button('完成画面へ','reflectBack')}</div></section></div>`;document.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>{let l=logs[+b.dataset.log];s.focusOp=l.type;s.focusObject=l.after.id;s.priorities=[];persist();reflect()});$('skipChoice').onclick=()=>{s.focusOp='';s.focusObject='';persist();reflect()};document.querySelectorAll('[data-priority]').forEach(b=>b.onclick=()=>{let p=b.dataset.priority;s.priorities=s.priorities.includes(p)?s.priorities.filter(x=>x!==p):[...s.priorities,p];b.classList.toggle('active');persist()});$('reason').oninput=e=>{s.reason=e.target.value;persist()};$('reflectNext').onclick=()=>{selectedCompare=null;trail08=[];go('compare')};$('reflectBack').onclick=()=>go('complete')};
 function archiveVisual(a,id){return `<canvas id="${id}" width="640" height="400" aria-label="${E(a.title)}の模式図"></canvas>`}
 function savePoint(a){if(!savedPoints.some(x=>x.id===a.id))savedPoints.unshift({id:a.id,date:new Date().toISOString()});if(session&&(['compare','discover','studio'].includes(screen)||screen==='detail'&&archiveReturn==='studio')&&!session.carry.includes(a.id))session.carry.push(a.id);persist()}
 function relatedHTML(a){return `<div class="related"><h2>ほかの工夫も見てみよう</h2>${(edges[a.id]||[]).map(([id,rel,why])=>`<button class="rel-card" data-link08="${id}"><img src="${previewData(archiveWork(byId(id)),160,110)}" alt=""><div><small>${ico(rel==='別の方法'?'branch':rel==='もっと深く'?'book':rel==='意外なつながり'?'shuffle':'eye')} ${rel}</small><b>${E(byId(id).title)}</b><span>${E(why)}</span></div>${ico('arrow')}</button>`).join('')}</div>`}
@@ -428,7 +533,7 @@ function discover08(){let s=session;app.innerHTML=`<section class="discovery-sta
 const oldSave=saveResult;saveResult=function(){oldSave();let entry=library.find(x=>x.id===session.id+'-'+session.version);if(entry){entry.log=clone(session.log||[]);entry.focusOp=session.focusOp||'';entry.discovery=clone(session.discovery||[]);entry.before=session.before?clone(session.before):null;persist()}};
 function saved08(){app.innerHTML=`<section class="saved-stage"><div class="eyebrow">MY LIBRARY / NEW</div><div class="save-icon">${ico('save')}</div><h1>コレクションに追加！</h1><div class="saved-ticket"><img src="${previewData(work(),480,320)}" alt="保存した作品"><div><small>YOUR CREATION</small><h2>${E(session.topic)}</h2><p>作品 ${library.length}件 / 着眼点 ${savedPoints.length}件</p></div></div><p>今日の選択と発見が、次の制作のヒントになる。</p><div class="row center">${button('ライブラリを見る','showLib','primary')}${button('トップへ','finishHome')}</div><div class="eyebrow">THANK YOU FOR PLAYING</div></section>`;$('showLib').onclick=()=>go('library');$('finishHome').onclick=()=>go('home')}
 result=function(){go('compare')};
-archive=function(){app.innerHTML=title('ARCHIVE / EXPLORE','工夫をさがす','気になる工夫から、ほかの考え方も見つけよう。')+`<div class="row">${archiveReturn==='compare'?button('比較へ戻る','archReturn'):archiveReturn==='studio'&&session?button('制作に戻る','archReturn'):''}</div><label class="field">工夫を探す<input id="archiveSearch" type="search" value="${E(archiveQuery)}" placeholder="色彩、素材、構造…"></label><div class="row">${['すべて','色彩','素材','構造','造形','工程','光','構成','使用','思想'].map(t=>`<button data-tag="${t}" class="chip ${archiveFilter===t?'active':''}">${t}</button>`).join('')}</div><p class="muted">資料照合済み ${publicCases.length}件。未照合の調査メモは非公開扱いです。</p><div id="archiveList" class="archive-grid"></div>`;if($('archReturn'))$('archReturn').onclick=()=>go(archiveReturn);$('archiveSearch').oninput=e=>{archiveQuery=e.target.value;archiveCards()};document.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{archiveFilter=b.dataset.tag;archive()});archiveCards()};
+archive=function(){app.innerHTML=title('ARCHIVE / EXPLORE','工夫をさがす','気になる工夫から、ほかの考え方も見つけよう。')+`<div class="row">${archiveReturn==='compare'?button('比較へ戻る','archReturn'):archiveReturn==='studio'&&session?button('制作に戻る','archReturn'):''}</div><label class="field">工夫を探す<input id="archiveSearch" type="search" value="${E(archiveQuery)}" placeholder="色彩、素材、構造…"></label><div class="row">${['すべて','色彩','素材','構造','造形','工程','光','構成','使用','思想'].map(t=>`<button data-tag="${t}" class="chip ${archiveFilter===t?'active':''}">${t}</button>`).join('')}</div><p class="muted">${publicCases.length}の工夫</p><div id="archiveList" class="archive-grid"></div>`;if($('archReturn'))$('archReturn').onclick=()=>go(archiveReturn);$('archiveSearch').oninput=e=>{archiveQuery=e.target.value;archiveCards()};document.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{archiveFilter=b.dataset.tag;archive()});archiveCards()};
 archiveCards=function(){let q=archiveQuery.trim().toLowerCase(),list=publicCases.filter(a=>(archiveFilter==='すべて'||a.tags.includes(archiveFilter))&&(!q||[a.title,a.source,a.point,...a.tags].join(' ').toLowerCase().includes(q)));$('archiveList').innerHTML=list.map(a=>`<button class="archive-tile" data-archive="${a.id}"><img src="${previewData(archiveWork(a),320,200)}" alt="模式図"><div><small>${E(a.source)}</small><h3>${E(a.title)}</h3><span>${a.tags.map(x=>E(x)).join(' · ')}　→</span></div></button>`).join('')||'<p>該当する工夫がありません。</p>';document.querySelectorAll('[data-archive]').forEach(b=>b.onclick=()=>{trail08=[];openArchive(b.dataset.archive)})};
 openArchive=function(id){let a=byId(id);if(!a||!meta[id])return;selectedArchive=a;archiveState=archiveWork(a);visit08(id);go('detail')};
 archiveDetail=function(){let a=selectedArchive;if(!a||!meta[a.id])return go('archive');app.innerHTML=`<div class="row bread"><button id="backArchive" class="quiet">${ico('back')} 一覧へ</button>${trail08.map((id,i)=>`<button class="quiet" data-trail="${i}">${E(byId(id).title)} ›</button>`).join('')}</div><div class="eyebrow">KOGEI / ${E(a.source)}</div><h1>${E(a.title)}。</h1><div class="archive-spread"><section>${archiveVisual(a,'demo08')}<div id="demoControls08"></div><small>模式モデル・実物再現ではありません。</small></section><section><div class="eyebrow">工芸の具体的な工夫</div><h2>${E(a.source)}</h2><p>${E(a.fact)}</p><div class="insight-note"><small>ここから考えられること（研究者の提案）</small><h2>${E(a.point)}</h2></div><details><summary>${ico('book')} 参考にした資料・自分の制作に生かすヒント</summary><p>${E(a.ref)} · 2026-12-03照合 <a href="${a.url}" target="_blank" rel="noopener">資料を見る ↗</a></p><p>${E(meta[a.id].application)}（応用案）</p></details><div class="row"><button id="bookmark08" class="primary">${ico('save')} ${savedPoints.some(x=>x.id===a.id)?'保存済み':'工夫を保存'}</button><button id="startFrom">制作で試す →</button>${['studio','compare'].includes(archiveReturn)&&session?button('元の体験へ戻る','backExperience'):''}</div></section></div>${relatedHTML(a)}`;bindDemo08(a,archiveState,'demo08');$('backArchive').onclick=()=>go('archive');$('bookmark08').onclick=()=>{savePoint(a);$('bookmark08').innerHTML=ico('check')+' 保存済み';notify('工夫を保存しました')};$('startFrom').onclick=()=>{if(archiveReturn==='studio'&&session&&!session.ended){if(!session.carry.includes(a.id))session.carry.push(a.id);persist();go('studio')}else begin(a.title,a)};if($('backExperience'))$('backExperience').onclick=()=>go(archiveReturn);document.querySelectorAll('[data-link08]').forEach(b=>b.onclick=()=>{trail08.push(a.id);openArchive(b.dataset.link08)});document.querySelectorAll('[data-trail]').forEach(b=>b.onclick=()=>{let i=+b.dataset.trail,id=trail08[i];trail08=trail08.slice(0,i);openArchive(id)})};
@@ -653,6 +758,107 @@ flowDecorate=function(){decorate083();if(screen!=='compare'||app.querySelector('
  const result=document.createElement('section');result.className='result-craft';result.innerHTML='<div class="result-grid"><div class="result-visual"></div><div class="result-text"><div class="eyebrow">工芸の工夫</div><h2>'+E(a.title)+'。</h2><div class="craft-source">'+E(a.source)+'</div><p>'+E(a.fact)+'</p><div class="result-apply"><b>ほかの制作にも生かせる考え方（研究者の提案）</b>'+E(a.point)+'</div><div class="result-apply"><b>例えば、こんなことに</b>'+E(m.application)+'</div></div></div><div class="result-reactions"><h3>この工夫、どう感じた？</h3></div>';
  const visual=result.querySelector('.result-visual'),c=craft.querySelector('canvas');if(c)visual.append(c);if(panel){panel.querySelector('h2').innerHTML=ico('tool')+' 試して、変化を見てみよう';visual.append(panel)}if(details){details.querySelector('summary').innerHTML=ico('book')+' 参考にした資料・詳しい説明';result.querySelector('.result-text').append(details)}if(reaction)result.querySelector('.result-reactions').append(reaction);
  const more=document.createElement('div');more.className='result-more';if(related)more.append(related);if(browse)more.append(browse);focus.before(origin,conn,result,more);focus.remove();bottom.remove();const n=$('finishDiscovery');if(n?.querySelector('span'))n.querySelector('span').textContent='次に試したいことを選ぶ'
+};
+
+
+/* 08.3 — material atlas and smooth curved surfaces */
+const atlas083=new Image(),tiles083=[],px083=[];
+let atlasOK083=false;
+const family083=s=>/竹/.test(s.material||'')?3:/紙/.test(s.material||'')?5:/布/.test(s.material||'')?6:/漆/.test(s.material||'')?4:/硝子/.test(s.material||'')?7:s.finish==='wood'||/木/.test(s.material||'')?2:/青磁|乳白|釉/.test(s.material||'')?1:0;
+atlas083.onload=()=>{try{for(let i=0;i<8;i++){const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');x.drawImage(atlas083,i%4*192,Math.floor(i/4)*192,192,192,0,0,192,192);tiles083[i]=c;px083[i]=x.getImageData(0,0,192,192).data}atlasOK083=true;if(screen==='studio'){controls();repaint()}else if(['archive','detail','compare','reflect','complete','library'].includes(screen))render()}catch(e){console.warn('Texture fallback',e)}};
+atlas083.src='assets/textures/material-atlas.svg';
+const lathe083Base=lathe;
+lathe=function(profile,x=0,y=0,z=0,c=0,n=32,mod=null){
+ const p=[],cl=(v,a,b)=>Math.max(Math.min(a,b),Math.min(Math.max(a,b),v));
+ const vec=(u,v)=>[v[0]-u[0],v[1]-u[1]],d2=(u,v)=>(u[0]*v[0]+u[1]*v[1])/Math.max(.000001,Math.hypot(...u)*Math.hypot(...v));
+ for(let j=0;j<profile.length-1;j++){const a=profile[j],b=profile[j+1],pre=profile[Math.max(0,j-1)],post=profile[Math.min(profile.length-1,j+2)],d=vec(a,b),d0=vec(pre,a),d1=vec(b,post),len=Math.hypot(...d);
+ const t0=j>0&&d2(d0,d)>.68?[(b[0]-pre[0])/2,(b[1]-pre[1])/2]:d,t1=j+2<profile.length&&d2(d,d1)>.68?[(post[0]-a[0])/2,(post[1]-a[1])/2]:d;
+ const div=profile.length>5&&Math.abs(d[1])>.04&&len>.1?Math.max(2,Math.ceil(len*8)):1;
+ for(let k=0;k<div;k++){let t=k/div,u=t*t,v=u*t;p.push([0,1].map(i=>cl((2*v-3*u+1)*a[i]+(v-2*u+t)*t0[i]+(-2*v+3*u)*b[i]+(v-u)*t1[i],a[i],b[i])))}
+ }p.push(profile[profile.length-1]);lathe083Base(p,x,y,z,c,Math.max(n,56),mod)
+};
+ell=function(x,y,z,rx,ry,rz,c=0){const n=36,m=22,pt=(a,b)=>V(x+rx*Math.sin(a)*Math.cos(b),y+ry*Math.cos(a),z+rz*Math.sin(a)*Math.sin(b));for(let j=0;j<m;j++)for(let i=0;i<n;i++){let a=j*Math.PI/m,b=(j+1)*Math.PI/m,t=i*2*Math.PI/n,u=(i+1)*2*Math.PI/n;face([pt(a,t),pt(b,t),pt(b,u),pt(a,u)],c)}};
+const rod083Base=rod;rod=function(a,b,r,c=0,n=10){rod083Base(a,b,r,c,Math.max(n,14))};
+const originalRender083=render3d,normalCache083=new WeakMap(),object083=document.createElement('canvas');
+function normalSet083(faces){
+ if(normalCache083.has(faces))return normalCache083.get(faces);
+ const key=p=>p.map(v=>Math.round(v*100000)).join(',');
+ const ns=faces.map(f=>{for(let i=1;i<f.p.length-1;i++){const n=cross(sub(f.p[i],f.p[0]),sub(f.p[i+1],f.p[0]));if(Math.hypot(...n)>1e-9)return norm(n)}return [0,1,0]});
+ const map=new Map();faces.forEach((f,i)=>f.p.forEach(p=>{let k=key(p);if(!map.has(k))map.set(k,[]);map.get(k).push(i)}));
+ const result=faces.map((f,i)=>f.p.map(p=>{let sum=[0,0,0];for(let j of map.get(key(p))||[i])if(dot(ns[i],ns[j])>.80)sum=addv(sum,ns[j]);return Math.hypot(...sum)>1e-9?norm(sum):ns[i]}));normalCache083.set(faces,result);return result
+}
+render3d=function(canvas,faces,s,view){
+ if(!faces.length)return originalRender083(canvas,faces,s,view);
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;if(!W||!H)return;
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#f4f1eb');bg.addColorStop(1,'#e3ddd3');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ let mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];for(const f of faces)for(const p of f.p)for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}
+ const mid=mn.map((v,i)=>(v+mx[i])/2),dim=mx.map((v,i)=>v-mn[i]),sc=[s.width,s.height,s.depth].map(v=>v/100),ca=Math.cos(view.yaw),sa=Math.sin(view.yaw),cb=Math.cos(view.pitch),sb=Math.sin(view.pitch);
+ const rot=([x,y,z])=>{let X=x*ca-z*sa,Z=x*sa+z*ca;return[X,y*cb-Z*sb,y*sb+Z*cb]};
+ const tr=p=>rot(sub(p,mid).map((v,i)=>v*sc[i])),nt=n=>norm(rot(n.map((v,i)=>v/Math.max(.01,sc[i]))));
+ const bound=Math.max(...dim.map((v,i)=>v*sc[i]),.1),scale=Math.min(W,H)*.78/bound*view.zoom,xy=p=>[W/2+p[0]*scale,H*.47-p[1]*scale];
+ let shadow=ctx.createRadialGradient(W/2,H*.82,0,W/2,H*.82,W*.34);shadow.addColorStop(0,'#554a3b38');shadow.addColorStop(1,'#554a3b00');ctx.save();ctx.translate(W/2,H*.82);ctx.scale(1,.19);ctx.translate(-W/2,-H*.82);ctx.fillStyle=shadow;ctx.fillRect(0,0,W,H);ctx.restore();
+ const N=normalSet083(faces),light=norm([Math.sin((s.light??-35)*Math.PI/180),.85,Math.cos((s.light??-35)*Math.PI/180)]),half=norm(addv(light,[0,0,1])),family=family083(s),pixels=px083[family],strength=[.14,.06,.14,.12,.025,.085,.13,.025][family];
+ const uv=p=>[(Math.atan2(p[2]-mid[2],p[0]-mid[0])+Math.PI)/(2*Math.PI),1-(p[1]-mn[1])/Math.max(.001,dim[1])];
+ const sorted=faces.map((f,i)=>{let p=f.p.map(tr);return{f,i,p,z:p.reduce((a,b)=>a+b[2],0)/p.length}}).sort((a,b)=>a.z-b.z);
+ object083.width=W;object083.height=H;const oc=object083.getContext('2d');
+ for(const o of sorted){const {f,p,i}=o;let fn=null;for(let j=1;j<p.length-1;j++){let v=cross(sub(p[j],p[0]),sub(p[j+1],p[0]));if(Math.hypot(...v)>1e-8){fn=norm(v);break}}if(!fn||Math.abs(fn[2])<.00001)continue;
+ const sign=fn[2]<0?-1:1,coords=p.map(xy),point=f.p.reduce((a,b)=>addv(a,b),[0,0,0]).map(v=>v/f.p.length),[u,v]=uv(point);
+ let col=f.color||(f.c===2?'#e2d5bb':f.c===1?(s.accent||tintHex(s.color,.70)):s.color);if(s.surfaceSampler)col=s.surfaceSampler((Math.atan2(point[2],point[0])+Math.PI)/(2*Math.PI),v,col);
+ const base=rgb(col),shade=(n,j)=>{n=mul(nt(n),sign);let diff=.65+.43*Math.max(0,dot(n,light)),spec=(s.finish==='gloss'||family===4||family===7)?Math.pow(Math.max(0,dot(n,half)),22)*.20:Math.pow(Math.max(0,dot(n,half)),12)*.04;let [u,v]=uv(f.p[j]),grain=0;if(pixels){let x=((Math.floor(u*192)%192)+192)%192,y=((Math.floor(v*192)%192)+192)%192;grain=(pixels[(y*192+x)*4]-128)/128*strength}if(s.finish==='stripe')diff*=Math.floor((v+.01)*12)%2?.77:1;return 'rgb('+base.map(k=>Math.round(clamp(k*(diff+grain)+255*spec))).join(',')+')'};
+ const lum=N[i].map(n=>dot(mul(nt(n),sign),light));let lo=0,hi=0;lum.forEach((x,j)=>{if(x<lum[lo])lo=j;if(x>lum[hi])hi=j});
+ let paint=shade(N[i][lo],lo);if(W>=200&&lo!==hi&&Math.hypot(coords[hi][0]-coords[lo][0],coords[hi][1]-coords[lo][1])>1.5){const g=oc.createLinearGradient(...coords[lo],...coords[hi]);g.addColorStop(0,paint);g.addColorStop(1,shade(N[i][hi],hi));paint=g}
+ oc.beginPath();coords.forEach(([x,y],j)=>j?oc.lineTo(x,y):oc.moveTo(x,y));oc.closePath();oc.fillStyle=paint;oc.fill();oc.strokeStyle=paint;oc.lineWidth=.45;oc.stroke()
+ }
+ if(atlasOK083&&tiles083[family]&&W>=200){oc.globalCompositeOperation='source-atop';oc.globalAlpha=family===0?.17:family===2||family===3?.13:family===6?.15:.065;oc.fillStyle=oc.createPattern(tiles083[family],'repeat');oc.fillRect(0,0,W,H);oc.globalAlpha=1;oc.globalCompositeOperation='source-over'}ctx.drawImage(object083,0,0)
+};
+function sample083(m){const c=document.createElement('canvas');c.width=160;c.height=84;const x=c.getContext('2d'),k=family083({material:m[0],finish:m[2]});x.fillStyle=m[1];x.fillRect(0,0,160,84);if(atlasOK083){x.globalCompositeOperation='soft-light';x.globalAlpha=.8;x.drawImage(tiles083[k],0,0,160,84);x.globalCompositeOperation='source-over';x.globalAlpha=1}let g=x.createLinearGradient(0,0,160,84);g.addColorStop(0,'#ffffff35');g.addColorStop(1,'#00000020');x.fillStyle=g;x.fillRect(0,0,160,84);return c.toDataURL('image/png')}
+const control083Base=controls;controls=function(){control083Base();if(tab==='素材'){let mats=[...$('controls').querySelectorAll('[data-mat]')];if(mats.length){mats[0].parentNode.classList.add('material-samples083');mats.forEach(b=>{const m=materials[+b.dataset.mat];b.innerHTML='<img class="material-thumb083" src="'+sample083(m)+'" alt=""><span>'+E(m[0])+'</span>'})}}};
+function delta083(l){
+ const names={width:'横幅',height:'高さ',depth:'奥行き',mouth:'口の広さ',foot:'底の幅',rim:'縁の厚み',curve:'側面のふくらみ',detail:'細かさ・密度',color:'基本色',accent:'第二色',material:'素材',finish:'表面',grain:'木目',strokes:'描いた線',tiles:'組み合わせ',repeat:'繰り返し',ratio:'比率',angle:'角度',trace:'筆跡',parts:'部材',fanBones:'骨の本数',fanPaper:'扇面の割合',fanAngle:'開く角度',fanLength:'骨の長さ',strip:'部材の太さ',method:'加工',glazeCoverage:'色を施す範囲',glazeFlow:'流れ',seed:'偶然の変化',glazeSoft:'ぼかし',light:'光の方向'};
+ const words={matte:'マット',gloss:'光沢',wood:'木目',stripe:'縞'};
+ if(l.type==='制作対象')return l.before.id!==l.after.id?[{name:'つくるもの',before:itemOf(l.before.id).name,after:itemOf(l.after.id).name}]:[];
+ const keys=(opDefs.find(x=>x[0]===l.type)||[])[2]||[];
+ return keys.filter(k=>JSON.stringify(l.before[k])!==JSON.stringify(l.after[k])).map(k=>{let a=l.before[k],b=l.after[k],name=names[k]||k;const fmt=v=>Array.isArray(v)?v.length+'件':v&&typeof v==='object'?Object.keys(v).length+'か所':words[v]||String(v??'—');
+ if(k==='parts'&&a?.length===b?.length)return{name:'部材の位置・寸法・色',before:'変更前',after:'変更後'};
+ if(k==='strokes'&&a?.length===b?.length)return{name:'描画',before:'変更前',after:'変更後'};
+ return{name,before:fmt(a),after:fmt(b),color:k==='color'||k==='accent'}})
+}
+const obs083=l=>{let ds=delta083(l);return ds.length?ds.slice(0,2).map(d=>d.name).join('・')+'を変えた':methodWords[l.type]||'変更した'};
+const changes083Base=changes08;changes08=function(){return changes083Base().filter(l=>delta083(l).length)};
+home=function(){app.innerHTML='<section class="home083"><h1>つくって、<br>発見しよう。</h1><p>自分でつくる。工芸の工夫を知る。次の制作に生かす。</p></section><div class="home-grid083"><button id="start" class="home-btn083 make"><strong>つくってみる</strong><small>自分なりの答えを形にする</small>'+ico('arrow')+'</button><button id="browse" class="home-btn083 learn"><strong>工夫をさがす</strong><small>ものづくりのヒントを見つける</small>'+ico('arrow')+'</button></div><div class="home-tools083">'+(session?'<button id="continue">'+ico('rotate')+' 前回の続き</button>':'')+'<button id="homeLib083">'+ico('save')+' ライブラリ</button><button id="intro">'+ico('info')+' あそび方</button><button id="setRules">'+ico('tool')+' ルール設定</button></div><details class="home-note083"><summary>この体験について</summary><p>工芸のこだわりを通して、自分のこだわりに気づく体験。作品・回答は端末内に保存します。</p></details>';
+ $('start').onclick=()=>go('topics');$('browse').onclick=()=>{archiveReturn='archive';go('archive')};$('homeLib083').onclick=()=>go('library');$('intro').onclick=()=>$('help').click();$('setRules').onclick=()=>go('rules');if($('continue'))$('continue').onclick=()=>go(session.ended?'complete':'studio')
+};
+const decorate083Base=flowDecorate;
+flowDecorate=function(){
+ decorate083Base();
+ const brand=document.querySelector('.brand');brand.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg>ホーム';brand.setAttribute('aria-label','ホーム');
+ app.querySelectorAll('.eyebrow').forEach(el=>{if(/^[\d\s/ ·A-Z’_-]+$/.test(el.textContent.trim())||/^(KOGEI|MY DISCOVERY|MY LIBRARY|YOUR ORIGINAL CREATION|THANK YOU)/.test(el.textContent.trim()))el.hidden=true});
+ app.querySelectorAll('.mode-label span').forEach(el=>el.textContent=screen==='studio'?'制作する':'工芸の工夫');
+ if(screen==='ready'){const h=app.querySelector('.stage-ready h1'),p=app.querySelector('.stage-ready>p');if(h)h.textContent='つくってみよう！';if(p)p.textContent='自由につくろう。完成したら、工芸の工夫を見てみよう。';if($('readyStart'))$('readyStart').querySelector('span').textContent='制作を始める'}
+ else if(screen==='studio'){app.querySelector('.editor-tools-label small')?.remove();let v=app.querySelector('.viewfoot small');if(v)v.textContent=itemOf(work().id).flat?'ツールで編集':'ドラッグで回転・ホイールで拡大'}
+ else if(screen==='reflect'){
+ const h=app.querySelector('h1');if(h)h.textContent='どうつくった？';let p=h?.nextElementSibling;if(p?.tagName==='P')p.textContent='変わったところを見てみよう。';
+ const logs=changes08();app.querySelectorAll('[data-log]').forEach((b,i)=>{let l=logs[i],ba=b.querySelector('.before-after');if(!l||!ba)return;const ds=delta083(l),head=document.createElement('div');head.className='change-observe083';head.innerHTML='<span>'+ico(opDefs.find(o=>o[0]===l.type)?.[1]||'shape')+' '+E(obs083(l))+'</span><span class="pick083">'+(b.classList.contains('chosen')?'✓ 選択中':'○')+'</span>';b.prepend(head);
+ [...ba.querySelectorAll('img')].forEach((im,j)=>{const fig=document.createElement('figure'),cap=document.createElement('figcaption');im.before(fig);fig.append(im);cap.textContent=j?'変更後':'変更前';fig.append(cap)});
+ b.querySelector('.row.spread')?.remove();const vals=document.createElement('div');vals.className='change-values083';for(const d of ds.slice(0,4)){const v=document.createElement('span');v.className='val083';if(d.color){let a=document.createElement('span'),z=document.createElement('span');a.className=z.className='swatch083';a.style.background=d.before;z.style.background=d.after;v.append(document.createTextNode(d.name+' '),a,document.createTextNode(' → '),z)}else v.textContent=d.name+' '+d.before+' → '+d.after;vals.append(v)}b.append(vals);b.setAttribute('aria-pressed',String(b.classList.contains('chosen')))});
+ const heads=app.querySelectorAll('.reflection-layout>section:nth-child(2) h2');if(heads[0])heads[0].textContent='どこを大切にした？';if(heads[1])heads[1].textContent='なぜ、そのようにした？';
+ const sm=app.querySelector('.reflect-work small');if(sm)sm.textContent='あなたの作品';if($('reflectNext'))$('reflectNext').querySelector('span').textContent='工芸の工夫を見る'
+ }else if(screen==='compare'){
+ const a=byId(selectedCompare),grid=app.querySelector('.compare-focus'),left=grid?.querySelector('section:first-child'),right=grid?.querySelector('section:nth-child(3)'),bottom=app.querySelector('.compare-bottom');
+ if(a&&left&&right&&bottom){const panel=bottom.querySelector('.interaction-panel'),facts=bottom.querySelector('section:nth-child(2)'),canvas=$('demo08');
+ let l=left.querySelector('.eyebrow');if(l){l.hidden=false;l.textContent='あなたの作品'}let note=left.querySelector('.readonly-note');if(note)note.textContent='完成した作品';
+ let label=right.querySelector('.eyebrow');if(label){label.hidden=false;label.textContent='工芸の工夫'}
+ right.querySelector('h3')?.remove();right.querySelector('p')?.remove();
+ if(canvas&&panel){let box=document.createElement('div');box.className='craft-demo083';right.append(box);box.append(canvas,panel);panel.querySelector('.demo-label')?.remove();let ph=panel.querySelector('h2'),sm=panel.querySelector('small');if(ph)ph.textContent='動かしてみよう';if(sm)sm.textContent='工夫を示す模式図です。'}
+ let key=document.createElement('div');key.className='craft-key083';key.textContent=a.point;right.append(key);
+ if(facts){facts.classList.add('craft-source083');let reason=facts.querySelector('.reason-line');if(reason){reason.textContent=reason.textContent.replace('選んだ操作：','あなたの操作：');right.insertBefore(reason,right.querySelector('.craft-demo083'))}
+ let ref=document.createElement('a');ref.className='source-link083';ref.href=a.url;ref.target='_blank';ref.rel='noopener';ref.innerHTML=ico('book')+' 参考作品・技法を見る ↗';facts.querySelector('p')?.after(ref);let de=facts.querySelector('details summary');if(de)de.textContent='詳しい説明・出典';right.append(facts)}
+ let rel=app.querySelector('.related h2');if(rel)rel.textContent='ほかの工夫';
+ }
+ if($('finishDiscovery'))$('finishDiscovery').querySelector('span').textContent='発見をまとめる'
+ }else if(screen==='detail'){let l=app.querySelector('.demo-label');if(l)l.textContent='動かしてみよう';let r=app.querySelector('.related h2');if(r)r.textContent='ほかの工夫'}
+ else if(screen==='discover'){let h=app.querySelector('h1');if(h)h.textContent='次に試したいことは？';let p=h?.nextElementSibling;if(p?.tagName==='P')p.textContent='気になった工夫を選ぼう。選ばなくても進めます。';[...app.querySelectorAll('p.muted')].find(x=>x.textContent.includes('AI未接続'))?.remove()}
+ else if(screen==='saved'){let h=app.querySelector('h1');if(h)h.textContent='保存できた！'}
 };
 
 window.addEventListener('resize',repaint);render();try{if(!localStorage.getItem('kogei-guide-08')){localStorage.setItem('kogei-guide-08','1');$('help').click()}}catch(e){}
