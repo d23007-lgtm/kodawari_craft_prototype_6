@@ -911,7 +911,7 @@ flowDecorate=function(){
 
 
 /* 08.4 — reversible paint, separate glaze color, guided screens */
-let paintMode084='rotate',brushKind084='pen',brushOpacity084=100,activePaint084=null,paintFrame084=0,hitCache084=null;
+let paintMode084='draw',brushKind084='pen',brushOpacity084=100,activePaint084=null,paintFrame084=0,hitCache084=null;
 const paintColors084=['#fffaf0','#222b32','#aa4438','#d98549','#e4bf63','#789b8c','#416b50','#537eaa','#645a9e','#b9758a','#79553c','#c6a174'];
 const glazeColors084=['#f4eee1','#e2ceb0','#86ad9c','#326f70','#395f9c','#2e3542','#a84e38','#a97e51','#8c617c'];
 const hex084=(v,backup='#79553c')=>/^#[0-9a-f]{6}$/i.test(v||'')?v:backup;
@@ -923,14 +923,14 @@ function roundBrush084(ctx,w,h,st){
  ctx.save();ctx.globalCompositeOperation=st.erase?'destination-out':'source-over';ctx.globalAlpha=st.erase?1:(st.opacity??100)/100;ctx.fillStyle=ctx.strokeStyle=hex084(st.color,'#ad5c43');ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Math.max(.8,(st.size||6)*Math.min(w,h)/100);
  if(st.kind==='fill'){ctx.fillRect(0,0,w,h)}
  else if(st.kind==='stamp'){for(const p of pts){let x=p[0]*w,y=p[1]*h,r=ctx.lineWidth*.68;ctx.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.44:r;let X=x+rr*Math.cos(a),Y=y+rr*Math.sin(a);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.closePath();ctx.fill()}}
- else{let prev=null;for(const p of pts){let x=p[0]*w,y=p[1]*h;if(!prev||Math.abs(p[0]-prev[0])>.55){ctx.beginPath();ctx.arc(x,y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill()}else{ctx.beginPath();ctx.moveTo(prev[0]*w,prev[1]*h);ctx.lineTo(x,y);ctx.stroke()}prev=p}}
+ else{const segments=[];let seg=[];for(const p of pts){if(seg.length&&Math.abs(p[0]-seg[seg.length-1][0])>.55){segments.push(seg);seg=[]}seg.push(p)}if(seg.length)segments.push(seg);for(const path of segments){ctx.beginPath();if(path.length===1){ctx.arc(path[0][0]*w,path[0][1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill()}else{ctx.moveTo(path[0][0]*w,path[0][1]*h);for(const p of path.slice(1))ctx.lineTo(p[0]*w,p[1]*h);ctx.stroke()}}}
  ctx.restore()
 }
 drawStrokes=function(ctx,w,h,s){for(const st of s.strokes||[]){if(st.kind||st.opacity!==undefined)roundBrush084(ctx,w,h,st);else{ctx.save();ctx.scale(w,h);ctx.globalCompositeOperation=st.erase?'destination-out':'source-over';ctx.strokeStyle=ctx.fillStyle=hex084(st.color);ctx.lineWidth=st.size/300;ctx.lineCap='round';ctx.lineJoin='round';if(st.points?.length){ctx.beginPath();ctx.moveTo(...st.points[0]);for(const p of st.points.slice(1))ctx.lineTo(...p);ctx.stroke();if(st.points.length===1){ctx.beginPath();ctx.arc(st.points[0][0],st.points[0][1],st.size/600,0,2*Math.PI);ctx.fill()}}ctx.restore()}}};
 texture=function(s){const c=document.createElement('canvas');c.width=c.height=512;drawStrokes(c.getContext('2d'),512,512,s);return c};
 sampler=function(s){const size=512,px=s.strokes?.length?texture(s).getContext('2d').getImageData(0,0,size,size).data:null;return(u,v,c)=>{let col=ceramicIds.has(s.id)?glazeColor(s,u,v,c):c;if(px){let i=(Math.min(size-1,Math.max(0,Math.floor(v*size)))*size+Math.min(size-1,Math.max(0,Math.floor(u*size))))*4;if(px[i+3])col=blendHex(col,'#'+[px[i],px[i+1],px[i+2]].map(n=>n.toString(16).padStart(2,'0')).join(''),px[i+3]/255)}return col}};
 const glaze084Base=glazeColor;
-glazeColor=function(s,u,v,base){return glaze084Base({...s,accent:hex084(s.glazeColor,s.accent)},u,v,base)};
+glazeColor=function(s,u,v,base){const c=glaze084Base(s,u,v,base);return c===s.accent&&c!==base?hex084(s.glazeColor,s.accent):c===base&&s.accent===base&&s.glazeColor&&s.glazeColor!==base?glaze084Base({...s,accent:s.glazeColor},u,v,base):c};
 opDefs.find(x=>x[0]==='加工')[2].push('glazeColor');
 fields083.glazeColor=['釉薬の色','釉薬の色を変えた'];matches083.glazeColor=['glaze','wood','accent'];
 const describe084Base=describe083;describe083=function(l){let d=describe084Base(l);if(l.field==='glazeColor'){d.color=true;d.before=hex084(l.before.glazeColor,l.before.accent);d.after=hex084(l.after.glazeColor,l.after.accent)}return d};
@@ -955,8 +955,9 @@ function directUV084(c,e,s){
  let best=-Infinity,uv=null;for(const t of hitCache084.tris){if(x<t.minX||x>t.maxX||y<t.minY||y>t.maxY)continue;const [a,b,c]=t.q,den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-8)continue;let u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den,w=1-u-v;if(Math.min(u,v,w)<-1e-5)continue;let z=u*a[2]+v*b[2]+w*c[2];if(z<=best)continue;best=z;let p=t.o[0].map((n,i)=>u*n+v*t.o[1][i]+w*t.o[2][i]);uv=[(Math.atan2(p[2],p[0])+Math.PI)/(2*Math.PI),1-(p[1]-hitCache084.mn[1])/Math.max(.001,hitCache084.dim[1])]}
  return uv
 }
-const bindCanvas084Base=bindCanvas;bindCanvas=function(){bindCanvas084Base();const c=$('preview');if(!c)return;const down=c.onpointerdown,move=c.onpointermove,end=c.onpointerup,cancel=c.onpointercancel;const painting=()=>tab==='色・描画'&&paintMode084==='draw';c.onpointerdown=e=>painting()?paintStart084(e,directUV084(c,e,work()),c):down?.(e);c.onpointermove=e=>{if(activePaint084?.pointer===e.pointerId){for(const q of (e.getCoalescedEvents?.()||[e]))paintAdd084(directUV084(c,q,work()))}else move?.(e)};c.onpointerup=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084();else end?.(e)};c.onpointercancel=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084();else cancel?.(e)};c.onlostpointercapture=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084()}};
-bindPaint=function(){const c=$('paintMap');if(!c)return;const xy=e=>{const r=c.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};c.onpointerdown=e=>paintStart084(e,xy(e),c);c.onpointermove=e=>{if(activePaint084?.pointer===e.pointerId)for(const q of(e.getCoalescedEvents?.()||[e]))paintAdd084(xy(q))};c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084()};paintSync084()};
+function events084(e){const events=e.getCoalescedEvents?.();return events?.length?events:[e]}
+const bindCanvas084Base=bindCanvas;bindCanvas=function(){bindCanvas084Base();const c=$('preview');if(!c)return;const down=c.onpointerdown,move=c.onpointermove,end=c.onpointerup,cancel=c.onpointercancel;const painting=()=>tab==='色・描画'&&paintMode084==='draw';c.onpointerdown=e=>painting()?paintStart084(e,directUV084(c,e,work()),c):down?.(e);c.onpointermove=e=>{if(activePaint084?.pointer===e.pointerId){for(const q of events084(e))paintAdd084(directUV084(c,q,work()))}else move?.(e)};c.onpointerup=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084();else end?.(e)};c.onpointercancel=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084();else cancel?.(e)};c.onlostpointercapture=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084()}};
+bindPaint=function(){const c=$('paintMap');if(!c)return;const xy=e=>{const r=c.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};c.onpointerdown=e=>paintStart084(e,xy(e),c);c.onpointermove=e=>{if(activePaint084?.pointer===e.pointerId)for(const q of events084(e))paintAdd084(xy(q))};c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(activePaint084?.pointer===e.pointerId)paintCommit084()};paintSync084()};
 function previewMode084(){
  const c=$('preview');if(!c)return;let bar=app.querySelector('.preview-tools084');
  if(tab!=='色・描画'){bar?.remove();c.classList.remove('paint-active084');return}
@@ -1001,13 +1002,13 @@ function dismissGuide084(key){seen084[key]=true;try{localStorage.setItem('kogei-
 function showGuide084(){const g=guides084[screen]||guides084.home;openModal('<section class="guide-modal084"><h2>'+E(g[0])+'</h2>'+g[1].map(([i,t])=>'<div class="guide-step084">'+ico(i)+'<p>'+E(t)+'</p></div>').join('')+'</section>');dismissGuide084(screen)}
 $('help').onclick=showGuide084;$('help').title='この画面の使い方';$('help').setAttribute('aria-label','この画面の使い方');
 const decor084Base=flowDecorate;flowDecorate=function(){decor084Base();
- if(screen==='studio')previewMode084();
+ if(screen==='studio'){previewMode084();app.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='色・描画'){paintMode084='draw';previewMode084()}},{once:true}))}
  if(screen==='reflect')app.querySelectorAll('[data-priority]').forEach(b=>{if(!b.querySelector('.ico'))b.insertAdjacentHTML('afterbegin',ico(priorityIcon084[b.dataset.priority]||'info'))});
  if(screen==='archive')app.querySelectorAll('[data-tag]').forEach(b=>{let i=tagIcon084[b.dataset.tag];if(i&&!b.querySelector('.ico'))b.insertAdjacentHTML('afterbegin',ico(i))});
  app.querySelectorAll('.guide084').forEach(e=>e.remove());let g=guides084[screen];if(g&&!seen084[screen]){let el=document.createElement('aside');el.className='guide084';el.innerHTML=ico('info')+'<div><b>'+E(g[0])+'</b><p>'+E(g[1][0][1])+'</p></div><button id="guideMore084">使い方</button><button id="guideClose084" aria-label="ガイドを閉じる">×</button>';let progress=app.querySelector('.flow-progress');if(progress)progress.after(el);else app.prepend(el);$('guideMore084').onclick=showGuide084;$('guideClose084').onclick=()=>dismissGuide084(screen)}
  app.querySelectorAll('.discover-choice').forEach((b,i)=>b.style.setProperty('--order084',Math.min(i,6)));
 };
-const go084Base=go;go=function(target){const previous=screen,point=selectedCompare;if(activePaint084)paintCommit084();if(target==='studio'&&previous!=='studio')paintMode084='rotate';go084Base(target);if(screen!==previous||screen==='compare'){app.classList.remove('motion-enter084');void app.offsetWidth;app.classList.add('motion-enter084');app.addEventListener('animationend',e=>{if(e.target===app)app.classList.remove('motion-enter084')},{once:true})}};
+const go084Base=go;go=function(target){const previous=screen,point=selectedCompare;if(activePaint084)paintCommit084();if(target==='studio'&&previous!=='studio')paintMode084='draw';go084Base(target);if(screen!==previous||screen==='compare'){app.classList.remove('motion-enter084');void app.offsetWidth;app.classList.add('motion-enter084');app.addEventListener('animationend',e=>{if(e.target===app)app.classList.remove('motion-enter084')},{once:true})}};
 
 window.addEventListener('resize',repaint);render();
 </script></body></html>
